@@ -1,1 +1,150 @@
+@font-face {
+  font-family: "IBM Plex Sans Var";
+  src: url("fonts/IBM Plex Sans Var-Roman.woff2");
+}
 
+:root {
+  color-scheme: light dark;
+
+  --color-accent: #035bb3;
+  --color-accent-light: #0d84fb;
+  --color-accent-dark: #024486;
+  --color-button-text: #ffffff;
+
+  --color-background: #fefefe;
+  --color-margin: #efefef;
+  --color-text: #000000;
+
+  @media (prefers-color-scheme: dark) {
+    --color-background: #080808;
+    --color-margin: #1f1f1f;
+    --color-text: #ffffff;
+  }
+}
+
+body {
+  font-family: "IBM Plex Sans Var", system-ui, sans-serif;
+  margin-inline: auto;
+  margin-block: 0;
+  max-width: min(90%, 120ch);
+  background-color: var(--color-margin);
+}
+
+main {
+  background-color: var(--color-background);
+  padding: 2rem;
+}
+
+img {
+  max-width: 100%;
+}
+
+div:has(.button) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+}
+
+.logo {
+  width: max-content;
+  margin-inline: auto;
+  margin-block: 0 2rem;
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+
+  img {
+    max-width: 6rem;
+    vertical-align: middle;
+    border-radius: 16%;
+  }
+
+  h1 {
+    margin-block: 0;
+    display: inline;
+    vertical-align: middle;
+  }
+
+  p {
+    margin-block: 0;
+    text-align: center;
+    font-weight: bold;
+  }
+}
+
+.button {
+  width: max-content;
+
+  background-color: var(--color-accent);
+  color: var(--color-button-text);
+  font-weight: bold;
+  text-decoration: none;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+
+  &:hover,
+  &:focus {
+    background-color: var(--color-accent-light);
+  }
+
+  &:active {
+    background-color: var(--color-accent-dark);
+  }
+}
+
+.team {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 1rem;
+
+  section {
+    width: 32ch;
+    background-color: var(--color-margin);
+    padding: 1rem;
+    border-radius: 0.5rem;
+
+    img {
+      margin: auto;
+      display: block;
+      border-radius: 0.5rem;
+    }
+
+    h3 {
+      margin-block: 0.5rem 0.5rem;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+
+    h4 {
+      display: inline;
+    }
+
+    div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      justify-content: center;
+
+      margin-block: 0 0.5rem;
+
+      .label {
+        width: max-content;
+        color: var(--color-text);
+        font-weight: 500;
+        font-variant-caps: small-caps;
+
+        &:after {
+          content: " \00b7 "; /* Middle Dot */
+        }
+
+        &:last-child::after {
+          content: "";
+        }
+
+      }
+    }
+  }
+}
