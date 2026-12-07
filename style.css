@@ -14,11 +14,13 @@
   --color-background: #fefefe;
   --color-margin: #efefef;
   --color-text: #000000;
+  --color-text-hover: #505050;
 
   @media (prefers-color-scheme: dark) {
     --color-background: #080808;
-    --color-margin: #1f1f1f;
+    --color-margin: #0f0f0f;
     --color-text: #ffffff;
+    --color-text-hover: #e0e0e0;
   }
 }
 
@@ -50,8 +52,22 @@ footer {
   justify-content: space-evenly;
   padding: 0.75rem;
 
-  a, a:visited {
-    color: black;
+  a {
+    font-weight: 600;
+  }
+
+  a,
+  a:visited {
+    color: var(--color-text);
+  }
+
+  a:hover,
+  a:focus {
+    color: var(--color-text-hover);
+  }
+
+  a:active {
+    color: var(--color-text);
   }
 }
 
