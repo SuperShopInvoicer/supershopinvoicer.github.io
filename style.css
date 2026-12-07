@@ -168,7 +168,6 @@ div:has(.button) {
         width: content;
         color: var(--color-text);
         font-weight: 500;
-        font-variant-caps: small-caps;
 
         &:after {
           content: " \00b7 "; /* Middle Dot */
@@ -177,7 +176,6 @@ div:has(.button) {
         &:last-child::after {
           content: "";
         }
-
       }
     }
   }
